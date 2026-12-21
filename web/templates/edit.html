@@ -1,0 +1,22 @@
+{{define "content"}}
+<h2>Редактирование траты</h2>
+
+{{if .Error}}<p class="error-msg">{{.Error}}</p>{{end}}
+
+<form method="POST" action="/expenses/{{.Expense.ID}}/update" class="expense-form">
+    <input type="number" step="any" name="amount"
+           value="{{.FormAmount}}">
+    <input type="text" name="description"
+           value="{{.FormDescription}}">
+    <input type="date" name="date"
+           value="{{.FormDate}}">
+    <select name="category_id">
+        <option value="" disabled {{if eq .FormCategoryID 0}}selected{{end}}>Выберите категорию</option>
+        {{range .Categories}}
+        <option value="{{.ID}}" {{if eq .ID $.FormCategoryID}}selected{{end}}>{{.Name}}</option>
+        {{end}}
+    </select>
+    <button type="submit">Сохранить</button>
+    <a href="/" class="btn-cancel">Отмена</a>
+</form>
+{{end}}

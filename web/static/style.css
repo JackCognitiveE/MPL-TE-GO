@@ -1,0 +1,282 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+header {
+    background: #1f2937;
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+header nav a {
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.btn-logout {
+    background: #374151;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-logout:hover {
+    background: #4b5563;
+}
+
+main {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.filter-form,
+.expense-form,
+.auth-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.filter-form {
+    padding: 12px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.filter-form input,
+.filter-form select,
+.filter-form button,
+.expense-form input,
+.expense-form select,
+.expense-form button {
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+button,
+.btn-edit,
+.btn-cancel,
+.btn-export {
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.filter-form button,
+.expense-form button,
+.auth-form button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+}
+
+.filter-form button:hover,
+.expense-form button:hover,
+.auth-form button:hover {
+    background: #1d4ed8;
+}
+
+.btn-cancel,
+.btn-edit,
+.btn-export {
+    background: #e5e7eb;
+    color: #111827;
+    padding: 7px 12px;
+    border: none;
+}
+
+.btn-cancel:hover,
+.btn-edit:hover,
+.btn-export:hover {
+    background: #d1d5db;
+}
+
+.toolbar {
+    margin-bottom: 12px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #f1f5f9;
+    white-space: nowrap;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.btn-delete {
+    padding: 6px 10px;
+    font-size: 13px;
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+
+.error-msg {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.success-msg {
+    color: #166534;
+    background: #dcfce7;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.error-page {
+    background: #fff;
+    padding: 24px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.stats-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stats-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form {
+    flex-direction: column;
+    max-width: 360px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form input {
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    color: #6b7280;
+    font-size: 13px;
+    padding: 20px;
+}
+
+@media (max-width: 640px) {
+    header {
+        padding: 12px 16px;
+    }
+
+    main {
+        margin: 16px auto;
+        padding: 0 12px;
+    }
+
+    .expense-form input,
+    .expense-form select,
+    .expense-form button {
+        width: 100%;
+    }
+}

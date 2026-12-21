@@ -1,0 +1,27 @@
+{{define "content"}}
+<h2>Регистрация</h2>
+
+{{if .Error}}<p class="error-msg">{{.Error}}</p>{{end}}
+
+<form method="POST" action="/register" class="auth-form">
+    <input type="email" name="email" placeholder="Email" value="{{.Email}}" required>
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Пароль"
+        minlength="8"
+        pattern="(?=.*[a-zа-я])(?=.*[A-ZА-Я])(?=.*\d)(?=.*[^A-Za-zА-Яа-я0-9\s]).{8,}"
+        title="Минимум 8 символов: хотя бы одна строчная и одна заглавная буква, одна цифра и один специальный символ (например, !@#$%^&*)"
+        required
+    >
+
+    <button type="submit">Создать аккаунт</button>
+</form>
+
+<p class="auth-hint">
+    Пароль должен содержать минимум 8 символов, хотя бы одну строчную и одну заглавную букву,
+    одну цифру и один специальный символ.
+</p>
+<p class="auth-hint">Уже есть аккаунт? <a href="/login">Войти</a></p>
+{{end}}

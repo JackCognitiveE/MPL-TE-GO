@@ -1,0 +1,39 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} — Трекер расходов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1><a href="/" class="brand">Трекер расходов</a></h1>
+        <nav>
+            {{if .IsAuth}}
+                <a href="/">Список трат</a>
+                <a href="/stats">Статистика</a>
+                <a href="/expenses/export">Экспорт CSV</a>
+                <a href="/about">О проекте</a>
+                <form method="POST" action="/logout" class="logout-form">
+                    <button type="submit" class="btn-logout">Выйти</button>
+                </form>
+            {{else}}
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+                <a href="/about">О проекте</a>
+            {{end}}
+        </nav>
+    </header>
+
+    <main>
+        {{template "content" .}}
+    </main>
+
+    <footer>
+        <p>&copy; Проект на Go (этап 8)</p>
+    </footer>
+</body>
+</html>
+{{end}}

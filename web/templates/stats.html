@@ -1,0 +1,131 @@
+{{define "content"}}
+<h2>Статистика расходов</h2>
+
+<div class="stats-controls">
+    <div class="stats-filter">
+        <label>Период для категорий:</label>
+        <input type="date" id="catFrom">
+        <span>-</span>
+        <input type="date" id="catTo">
+        <button type="button" id="btnLoadCat">Обновить категории</button>
+    </div>
+
+    <div class="stats-filter">
+        <label>Год для месяцев:</label>
+        <input type="number" id="monthYear" min="2000" max="2100" value="2026">
+        <button type="button" id="btnLoadMonth">Обновить месяцы</button>
+    </div>
+</div>
+
+<div class="charts-grid">
+    <div class="chart-card">
+        <h3>По категориям</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+    <div class="chart-card">
+        <h3>По месяцам</h3>
+        <canvas id="monthChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let categoryChart = null;
+    let monthChart = null;
+
+    const monthNames = {
+        "01": "Янв", "02": "Фев", "03": "Мар", "04": "Апр",
+        "05": "Май", "06": "Июн", "07": "Июл", "08": "Авг",
+        "09": "Сен", "10": "Окт", "11": "Ноя", "12": "Дек"
+    };
+
+    async function loadCategoryStats() {
+        const from = document.getElementById("catFrom").value;
+        const to = document.getElementById("catTo").value;
+
+        const params = new URLSearchParams();
+        if (from) params.set("from", from);
+        if (to) params.set("to", to);
+
+        const res = await fetch("/api/stats/by-category?" + params.toString());
+        if (!res.ok) {
+            console.error("Ошибка загрузки статистики по категориям:", res.status);
+            return;
+        }
+        const data = await res.json();
+
+        const labels = data.map(item => item.category);
+        const totals = data.map(item => item.total);
+
+        if (categoryChart) {
+            categoryChart.destroy();
+        }
+
+        const ctx = document.getElementById("categoryChart").getContext("2d");
+        categoryChart = new Chart(ctx, {
+            type: "pie",
+            data: {
+                labels: labels.length ? labels : ["Нет данных"],
+                datasets: [{
+                    data: totals.length ? totals : [1],
+                    backgroundColor: [
+                        "#2563eb", "#16a34a", "#dc2626", "#d97706",
+                        "#7c3aed", "#0891b2", "#db2777", "#4b5563"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    async function loadMonthStats() {
+        const year = document.getElementById("monthYear").value;
+
+        const res = await fetch("/api/stats/by-month?year=" + encodeURIComponent(year));
+        if (!res.ok) {
+            console.error("Ошибка загрузки статистики по месяцам:", res.status);
+            return;
+        }
+        const data = await res.json();
+
+        const labels = data.map(item => monthNames[item.month] || item.month);
+        const totals = data.map(item => item.total);
+
+        if (monthChart) {
+            monthChart.destroy();
+        }
+
+        const ctx = document.getElementById("monthChart").getContext("2d");
+        monthChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Сумма расходов, ₽",
+                    data: totals,
+                    backgroundColor: "#2563eb"
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    document.getElementById("btnLoadCat").addEventListener("click", loadCategoryStats);
+    document.getElementById("btnLoadMonth").addEventListener("click", loadMonthStats);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadCategoryStats();
+        loadMonthStats();
+    });
+</script>
+{{end}}
